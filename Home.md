@@ -27,7 +27,6 @@ Table Groups {
   state varchar
   created_at timestamp
   updated_at timestamp
-  preview_image varchar  
 }
 
 Table Images {
@@ -36,6 +35,16 @@ Table Images {
   preview boolean
   imageable_id integer
   imageable_type enum
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table GroupVenues {
+  id integer [primary key]
+  group_id integer
+  venue_id integer 
+  created_at timestamp
+  updated_at timestamp
 }
 
 Table Venues {
@@ -45,13 +54,17 @@ Table Venues {
   state varchar
   lat decimal
   long decimal
+  created_at timestamp
+  updated_at timestamp
 }
 
-Table GroupMemberships {
+Table GroupMembers {
   member_id integer [primary key]
   group_id integer
   user_id integer
   status enum
+  created_at timestamp
+  updated_at timestamp
 }
 
 Table Events {
@@ -65,6 +78,8 @@ Table Events {
   price decimal
   start_date timestamp
   end_date timestamp
+  created_at timestamp
+  updated_at timestamp
 }
 
 Table EventAttendees {
@@ -72,19 +87,27 @@ Table EventAttendees {
   event_id integer
   user_id integer
   status enum
+  created_at timestamp
+  updated_at timestamp
 }
 
 Ref: Groups.id < Images.imageable_id
 
-Ref: Users.id < GroupMemberships.user_id
+Ref: Users.id < GroupMembers.user_id
 
-Ref: Groups.id < GroupMemberships.group_id
+Ref: Groups.id < GroupMembers.group_id
 
 Ref: Groups.id < Events.group_id
+
+Ref: Groups.id < GroupVenues.group_id
+
+Ref: Venues.id < GroupVenues.venue_id
 
 Ref: Venues.id < Events.venue_id
 
 Ref: Users.id < EventAttendees.user_id
 
 Ref: Events.id < EventAttendees.event_id
+
+Ref: Events.id < Images.imageable_id
 ```
