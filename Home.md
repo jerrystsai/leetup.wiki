@@ -7,55 +7,55 @@ Storing dbdiagram.io DBML code that generates the database diagram here:
 
 Table Users {
   id integer [primary key]
-  username varchar
-  first_name varchar
-  last_name varchar
-  email varchar
-  password varchar
-  created_at timestamp
-  updated_at timestamp
+  username string
+  first_name string
+  last_name string
+  email string
+  password string
+  created_at date
+  updated_at date
 }
 
 Table Groups {
   id integer [primary key]
   organizer_id integer
-  name varchar
-  about varchar
-  type venum
+  name string
+  about string
+  type enum
   private boolean
-  city varchar
-  state varchar
-  created_at timestamp
-  updated_at timestamp
+  city string
+  state string
+  created_at date
+  updated_at date
 }
 
 Table Images {
   id integer [primary key]
-  url varchar
+  url string
   preview boolean
   imageable_id integer
   imageable_type enum
-  created_at timestamp
-  updated_at timestamp
+  created_at date
+  updated_at date
 }
 
 Table GroupVenues {
   id integer [primary key]
   group_id integer
   venue_id integer 
-  created_at timestamp
-  updated_at timestamp
+  created_at date
+  updated_at date
 }
 
 Table Venues {
   id integer [primary key]
-  address varchar
-  city varchar
-  state varchar
+  address string
+  city string
+  state string
   lat decimal
   long decimal
-  created_at timestamp
-  updated_at timestamp
+  created_at date
+  updated_at date
 }
 
 Table GroupMembers {
@@ -63,23 +63,23 @@ Table GroupMembers {
   group_id integer
   user_id integer
   status enum
-  created_at timestamp
-  updated_at timestamp
+  created_at date
+  updated_at date
 }
 
 Table Events {
   id integer [primary key]
   group_id integer
   venue_id integer
-  name varchar
-  description varchar
+  name string
+  description string
   type enum
   capacity integer
   price decimal
-  start_date timestamp
-  end_date timestamp
-  created_at timestamp
-  updated_at timestamp
+  start_date date
+  end_date date
+  created_at date
+  updated_at date
 }
 
 Table EventAttendees {
@@ -87,8 +87,8 @@ Table EventAttendees {
   event_id integer
   user_id integer
   status enum
-  created_at timestamp
-  updated_at timestamp
+  created_at date
+  updated_at date
 }
 
 Ref: Groups.id < Images.imageable_id
