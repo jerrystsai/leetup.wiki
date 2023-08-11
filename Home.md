@@ -5,10 +5,7 @@ Storing dbdiagram.io DBML code that generates the database diagram here:
 // Use DBML to define your database structure
 // Docs: https://dbml.dbdiagram.io/docs
 
-<google-sheets-html-origin><style type="text/css"><!--td {border: 1px solid #cccccc;}br {mso-data-placement:same-cell;}--></style>
-
 Table Users {
---
 id integer [primary key]
 username string
 firstName string
