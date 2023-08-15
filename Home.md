@@ -15,7 +15,7 @@ password string
 createdAt date
 updatedAt date
 }
- 
+ 
 Table Groups {
 id integer [primary key]
 organizerId integer
@@ -28,25 +28,18 @@ state string
 createdAt date
 updatedAt date
 }
- 
+ 
 Table Images {
 id integer [primary key]
 url string
 preview boolean
 imageableId integer
-imageable_type enum
+imageableType enum
 createdAt date
 updatedAt date
 }
- 
-Table GroupVenues {
-id integer [primary key]
-groupId integer
-venueId integer
-createdAt date
-updatedAt date
-}
- 
+ 
+
 Table Venues {
 id integer [primary key]
 address string
@@ -57,7 +50,7 @@ long decimal
 createdAt date
 updatedAt date
 }
- 
+ 
 Table GroupMembers {
 memberId integer [primary key]
 groupId integer
@@ -66,7 +59,7 @@ status enum
 createdAt date
 updatedAt date
 }
- 
+ 
 Table Events {
 id integer [primary key]
 groupId integer
@@ -81,7 +74,7 @@ endDate date
 createdAt date
 updatedAt date
 }
- 
+ 
 Table EventAttendees {
 id integer [primary key]
 eventId integer
@@ -98,10 +91,6 @@ Ref: Users.id < GroupMembers.userId
 Ref: Groups.id < GroupMembers.groupId
 
 Ref: Groups.id < Events.groupId
-
-Ref: Groups.id < GroupVenues.groupId
-
-Ref: Venues.id < GroupVenues.venueId
 
 Ref: Venues.id < Events.venueId
 
