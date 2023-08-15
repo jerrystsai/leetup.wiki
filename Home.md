@@ -42,6 +42,7 @@ updatedAt date
 
 Table Venues {
 id integer [primary key]
+groupId integer
 address string
 city string
 state string
@@ -84,19 +85,17 @@ createdAt date
 updatedAt date
 }
 
-Ref: Groups.id < Images.imageableId
-
 Ref: Users.id < GroupMembers.userId
+Ref: Users.id < EventAttendees.userId
 
 Ref: Groups.id < GroupMembers.groupId
-
 Ref: Groups.id < Events.groupId
+Ref: Groups.id < Venues.groupId
+Ref: Groups.id < Images.imageableId
 
 Ref: Venues.id < Events.venueId
 
-Ref: Users.id < EventAttendees.userId
-
 Ref: Events.id < EventAttendees.eventId
-
 Ref: Events.id < Images.imageableId
+
 ```
