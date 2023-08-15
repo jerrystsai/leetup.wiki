@@ -97,5 +97,4 @@ Ref: Venues.id < Events.venueId
 
 Ref: Events.id < EventAttendees.eventId
 Ref: Events.id < Images.imageableId
-
 ```
