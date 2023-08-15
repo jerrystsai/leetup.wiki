@@ -87,6 +87,7 @@ updatedAt date
 
 Ref: Users.id < GroupMembers.userId
 Ref: Users.id < EventAttendees.userId
+Ref: Users.id < Groups.organizerId
 
 Ref: Groups.id < GroupMembers.groupId
 Ref: Groups.id < Events.groupId
